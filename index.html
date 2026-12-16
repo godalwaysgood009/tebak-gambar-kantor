@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="timed.css">
   <link rel="stylesheet" href="leaderboard.css">
+  <script defer src="database-config.js"></script>
   <script defer src="timed-core.js"></script>
   <script defer src="leaderboard-core.js"></script>
   <script defer src="timed.js"></script>
@@ -85,22 +86,22 @@
 
     <section id="finish-panel" class="finish-panel" aria-labelledby="finish-title" hidden>
       <h2 id="finish-title" tabindex="-1">Semua soal selesai</h2>
-      <p>Kirim hasil untuk menyimpan durasi dan membuka formulir leaderboard. Masuk ke GitHub, lalu pilih <strong>Create</strong> pada formulir itu.</p>
-      <button id="submit-result" class="primary" type="button">Kirim hasil <span aria-hidden="true">↗</span></button>
+      <p>Kirim hasil untuk mencatat skor, durasi total, dan waktu pengiriman di leaderboard.</p>
+      <button id="submit-result" class="primary" type="button">Kirim hasil <span aria-hidden="true">→</span></button>
     </section>
 
     <section id="result-panel" class="result-panel" aria-labelledby="result-title" hidden>
-      <h2 id="result-title" tabindex="-1">Hasil tercatat</h2>
+      <h2 id="result-title" tabindex="-1">Hasil kuis</h2>
       <p id="result-name"></p>
       <dl class="metrics">
         <div><dt>Skor</dt><dd id="result-score"></dd></div>
         <div><dt>Durasi total</dt><dd id="result-duration"></dd></div>
         <div><dt>Waktu pengiriman</dt><dd><time id="result-timestamp"></time></dd></div>
       </dl>
-      <p class="publish-note">Hasil tersimpan di browser. Selesaikan pengiriman di GitHub agar skormu muncul di leaderboard publik.</p>
+      <p class="publish-note" id="database-status" role="status"></p>
       <div class="result-actions">
-        <a class="primary" id="publish-result" target="_blank" rel="noopener noreferrer">Formulir GitHub <span aria-hidden="true">↗</span></a>
-        <a class="secondary" href="leaderboard.html" id="open-leaderboard">Lihat leaderboard</a>
+        <button class="primary" type="button" id="retry-result" hidden>Coba kirim lagi <span aria-hidden="true">→</span></button>
+        <a class="primary" href="leaderboard.html" id="open-leaderboard">Lihat leaderboard <span aria-hidden="true">→</span></a>
         <button class="secondary" type="button" id="download-result">Unduh hasil CSV</button>
         <button class="secondary" type="button" id="play-again">Peserta berikutnya</button>
       </div>
@@ -115,7 +116,7 @@
       </details>
     </section>
 
-    <footer class="site-footer" id="save-note">Riwayat pribadi tersimpan di browser ini. Leaderboard menampilkan hasil yang dikirim lewat GitHub.</footer>
+    <footer class="site-footer" id="save-note">Riwayat pribadi tersimpan di browser ini. Hasil yang dikirim tampil di leaderboard publik.</footer>
     <noscript><p>Aktifkan JavaScript di browser untuk memainkan kuis.</p></noscript>
   </main>
 
@@ -127,7 +128,7 @@
         <li>Buang huruf yang dicoret atau ganti sesuai arah panah.</li>
         <li>Kirim satu jawaban dalam 2 menit. Saat waktu habis, kuis beralih ke soal berikutnya.</li>
         <li>Setelah soal terakhir, pilih <strong>Kirim hasil</strong>. Durasi total dihitung sejak kuis dimulai hingga tombol itu dipilih.</li>
-        <li>Masuk ke GitHub dan pilih <strong>Create</strong> untuk mencatat hasil di menu Leaderboard.</li>
+        <li>Buka <strong>Leaderboard</strong> untuk melihat hasil yang sudah tersimpan.</li>
       </ol>
       <button class="primary" value="close">Paham <span aria-hidden="true">✓</span></button>
     </form>

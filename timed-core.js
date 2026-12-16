@@ -20,7 +20,7 @@ const TimedQuiz = (() => {
     const submittedAnswer = normalize(guess);
     if (!expired && !submittedAnswer) return null;
     const status = expired ? "timeout" : submittedAnswer === normalize(questions[index].answer) ? "correct" : "wrong";
-    const answers = [...attempt.answers, { status, durationMs: elapsed }];
+    const answers = [...attempt.answers, { status, durationMs: elapsed, answer: expired ? "" : submittedAnswer }];
     return { ...attempt, answers, openedAt: answers.length === questions.length ? null : Math.max(attempt.openedAt, now) };
   }
 
@@ -55,6 +55,7 @@ const TimedQuiz = (() => {
       const number = String(i).padStart(2, "0");
       columns.push("soal_" + number + "_detik", "soal_" + number + "_status");
     }
+    columns.push("tersimpan_database_utc");
     const encode = (values) => values.map((value) => {
       let text = String(value ?? "");
       if (typeof value === "string" && /^\s*[=+@-]/.test(text)) text = "'" + text;
@@ -63,13 +64,14 @@ const TimedQuiz = (() => {
     const records = attempts.filter(({ submittedAt }) => submittedAt !== null).map((attempt) => {
       const iso = (value) => new Date(value).toISOString();
       const data = [
-        attempt.id, attempt.name, score(attempt), questionCount, (duration(attempt) / 1000).toFixed(3),
+        attempt.id, attempt.name, attempt.databaseScore ?? score(attempt), questionCount, (duration(attempt) / 1000).toFixed(3),
         iso(attempt.startedAt), iso(attempt.submittedAt), formatTimestamp(attempt.submittedAt),
       ];
       for (let i = 0; i < questionCount; i++) {
         const answer = attempt.answers[i];
         data.push(answer ? (answer.durationMs / 1000).toFixed(3) : "", labels[answer?.status] || "");
       }
+      data.push(attempt.databaseSubmittedAt == null ? "" : iso(attempt.databaseSubmittedAt));
       return encode(data);
     });
     return [encode(columns), ...records].join("\r\n") + "\r\n";

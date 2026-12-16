@@ -8,6 +8,7 @@
   <title>Leaderboard · Tebak Gambar Edisi Kantor</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="leaderboard.css">
+  <script defer src="database-config.js"></script>
   <script defer src="timed-core.js"></script>
   <script defer src="leaderboard-core.js"></script>
   <script defer src="leaderboard.js"></script>
@@ -55,10 +56,10 @@
       </div>
       <div class="board-empty" id="board-empty" hidden>
         <h3>Belum ada hasil</h3>
-        <p>Hasil muncul setelah peserta menyelesaikan pengiriman di GitHub.</p>
+        <p>Hasil muncul setelah peserta menekan Kirim hasil di akhir kuis.</p>
       </div>
     </section>
-    <footer class="site-footer">Hasil terbaik per akun GitHub. Waktu kirim mengikuti pencatatan GitHub dan ditampilkan dalam WIB.</footer>
+    <footer class="site-footer">Waktu kirim dicatat saat hasil masuk ke database dan ditampilkan dalam WIB.</footer>
     <noscript><p>Aktifkan JavaScript untuk melihat leaderboard.</p></noscript>
   </main>
 </body>

@@ -3,7 +3,7 @@
 .quiz-nav .help[aria-current="page"] { background: var(--dark); border-color: var(--dark); color: white; }
 .result-actions .secondary { display: inline-flex; align-items: center; }
 .publish-note { margin: 12px 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
-#publish-result + #open-leaderboard { white-space: nowrap; }
+#open-leaderboard { white-space: nowrap; }
 .board-main { padding-bottom: 25px; }
 .board {
   border: 1px solid var(--line);

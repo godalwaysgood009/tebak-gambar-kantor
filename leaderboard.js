@@ -2,14 +2,14 @@
 
 const byId = (id) => document.getElementById(id);
 const refresh = byId("refresh-board");
-const cacheKey = "tebak-gambar-kantor-leaderboard-v1";
+const cacheKey = "tebak-gambar-kantor-database-leaderboard-v1";
 let displayed = null;
 
 function restore() {
   try {
     const saved = JSON.parse(localStorage.getItem(cacheKey));
     if (saved && Array.isArray(saved.rows) && saved.rows.every((entry) => entry &&
-        typeof entry.name === "string" && Number.isFinite(entry.postedAt) &&
+        typeof entry.name === "string" && Number.isFinite(entry.submittedAt) &&
         Number.isSafeInteger(entry.durationMs) && entry.durationMs >= 0 &&
         Number.isInteger(entry.score) && Number.isInteger(entry.rank))) {
       return saved.rows;
@@ -32,8 +32,8 @@ function render(rows) {
     badge.className = "rank-badge";
     badge.textContent = entry.rank;
     const time = document.createElement("time");
-    time.dateTime = new Date(entry.postedAt).toISOString();
-    time.textContent = TimedQuiz.formatTimestamp(entry.postedAt);
+    time.dateTime = new Date(entry.submittedAt).toISOString();
+    time.textContent = TimedQuiz.formatTimestamp(entry.submittedAt);
     const values = [badge, entry.name, entry.score + " / " + QuizLeaderboard.questionCount,
       QuizLeaderboard.formatDuration(entry.durationMs), time];
     for (const value of values) {
@@ -48,10 +48,9 @@ function render(rows) {
 async function refreshBoard(manual = false) {
   if (refresh.disabled) return;
   refresh.disabled = true;
-  byId("board-status").textContent = "Memuat hasil dari GitHub…";
+  byId("board-status").textContent = "Memuat hasil…";
   try {
-    const issues = await QuizLeaderboard.loadIssues();
-    const rows = QuizLeaderboard.rank(issues);
+    const rows = await QuizLeaderboard.loadResults();
     render(rows);
     try {
       localStorage.setItem(cacheKey, JSON.stringify({ rows }));
@@ -59,12 +58,12 @@ async function refreshBoard(manual = false) {
       // The current results can be displayed without caching them.
     }
     byId("board-status").textContent = manual ? "Papan peringkat diperbarui." : "";
-  } catch {
+  } catch (error) {
     if (displayed === null) {
       byId("board-count").textContent = "Hasil belum tersedia";
-      byId("board-status").textContent = "Hasil dari GitHub gagal dimuat. Coba muat ulang.";
+      byId("board-status").textContent = error instanceof Error ? error.message : "Hasil belum bisa dimuat.";
     } else {
-      byId("board-status").textContent = "GitHub sedang tidak dapat dihubungi. Menampilkan hasil terakhir yang tersimpan.";
+      byId("board-status").textContent = "Pembaruan gagal dimuat. Menampilkan hasil terakhir yang tersimpan.";
     }
   } finally {
     refresh.disabled = false;

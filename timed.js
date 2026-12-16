@@ -26,6 +26,8 @@ let data = empty();
 let renderedQuestion = null;
 let shownPanel = "";
 let notice = "";
+let publishing = null;
+let publishError = "";
 
 function validAttempt(item) {
   return item && typeof item.id === "string" && typeof item.name === "string" &&
@@ -132,12 +134,20 @@ function showQuestion(attempt) {
 
 function showResult(attempt) {
   byId("result-name").textContent = attempt.name;
-  byId("result-score").textContent = TimedQuiz.score(attempt) + " / " + puzzles.length;
+  byId("result-score").textContent = (attempt.databaseScore ?? TimedQuiz.score(attempt)) + " / " + puzzles.length;
   byId("result-duration").textContent = secondsLabel(TimedQuiz.duration(attempt));
   const time = byId("result-timestamp");
   time.dateTime = new Date(attempt.submittedAt).toISOString();
   time.textContent = TimedQuiz.formatTimestamp(attempt.submittedAt);
-  byId("publish-result").href = QuizLeaderboard.resultUrl(attempt);
+  const sending = publishing === attempt.id;
+  const viewBoard = byId("open-leaderboard");
+  byId("retry-result").hidden = Boolean(sending || attempt.databaseSubmittedAt);
+  byId("play-again").disabled = sending;
+  viewBoard.className = attempt.databaseSubmittedAt ? "primary" : "secondary";
+  byId("database-status").textContent = attempt.databaseSubmittedAt
+    ? "Hasil sudah tersimpan dan tampil di leaderboard."
+    : sending ? "Menyimpan hasil ke database…"
+      : publishError || "Hasil ini tersimpan di browser dan belum masuk leaderboard.";
   const rows = attempt.answers.map((answer, index) => {
     const row = document.createElement("tr");
     const columns = [index + 1, TimedQuiz.labels[answer.status], secondsLabel(answer.durationMs), puzzles[index].answer];
@@ -149,6 +159,25 @@ function showResult(attempt) {
     return row;
   });
   byId("result-rows").replaceChildren(...rows);
+}
+
+async function sendResult(attempt) {
+  if (publishing || attempt.databaseSubmittedAt) return;
+  publishing = attempt.id;
+  publishError = "";
+  render();
+  try {
+    const saved = await QuizLeaderboard.submit(attempt, puzzles);
+    readStorage();
+    const result = { ...attempt, databaseSubmittedAt: saved.submittedAt, databaseScore: saved.score };
+    const active = data.active?.id === result.id ? result : data.active;
+    writeStorage({ active, results: [...data.results.filter(({ id }) => id !== result.id), result] });
+  } catch (error) {
+    publishError = (error instanceof Error ? error.message : "Hasil tidak terkirim.") + " Salinan hasil tetap tersimpan di browser.";
+  } finally {
+    publishing = null;
+    render();
+  }
 }
 
 function render(focus = false) {
@@ -243,13 +272,18 @@ byId("submit-result").addEventListener("click", () => {
   if (!result) return render();
   writeStorage({ active: result, results: [...data.results.filter(({ id }) => id !== result.id), result] });
   render(true);
-  window.open(QuizLeaderboard.resultUrl(result), "_blank", "noopener,noreferrer");
+  sendResult(result);
+});
+byId("retry-result").addEventListener("click", () => {
+  readStorage();
+  if (data.active?.submittedAt != null) sendResult(data.active);
 });
 byId("play-again").addEventListener("click", () => {
   readStorage();
   if (!data.active || data.active.submittedAt === null) return render();
   participant.value = "";
   notice = "";
+  publishError = "";
   writeStorage({ ...data, active: null });
   render(true);
 });
