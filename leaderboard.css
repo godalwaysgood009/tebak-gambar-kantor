@@ -1,0 +1,58 @@
+.quiz-nav { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.quiz-nav .help, .result-actions .primary, .result-actions .secondary { text-decoration: none; }
+.quiz-nav .help[aria-current="page"] { background: var(--dark); border-color: var(--dark); color: white; }
+.result-actions .secondary { display: inline-flex; align-items: center; }
+.publish-note { margin: 12px 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+#publish-result + #open-leaderboard { white-space: nowrap; }
+.board-main { padding-bottom: 25px; }
+.board {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(14px, 3vw, 24px);
+  border-bottom: 1px solid var(--line);
+}
+.board-header h2 { font-size: clamp(1.15rem, 3vw, 1.65rem); letter-spacing: -.04em; }
+.board-header p { margin-top: 4px; color: var(--muted); font-size: .87rem; }
+.board-header button { flex-shrink: 0; }
+.board-status { margin: 12px 20px; color: var(--muted); font-size: .9rem; }
+.board-status:empty { display: none; }
+.board-table { overflow-x: auto; }
+.board table { width: 100%; border-collapse: collapse; font-size: .91rem; }
+.board th, .board td { padding: 12px clamp(7px, 2vw, 20px); text-align: left; border-bottom: 1px solid var(--line); }
+.board th { background: #f1f6ef; color: var(--muted); font-size: .79rem; }
+.board td:first-child, .board td:nth-child(3), .board td:nth-child(4) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.board td:nth-child(2) { min-width: 90px; overflow-wrap: anywhere; font-weight: 680; }
+.board td time { display: block; min-width: 92px; font-variant-numeric: tabular-nums; }
+.board tbody tr:last-child td { border-bottom: 0; }
+.rank-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  min-height: 29px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #edf4eb;
+  color: var(--green);
+  font-weight: 800;
+}
+[data-top="true"] .rank-badge { background: var(--dark); color: #fff; }
+.board-empty { min-height: 175px; padding: 30px 18px; display: grid; place-content: center; text-align: center; }
+.board-empty h3 { margin: 0 0 5px; font-size: 1.12rem; }
+.board-empty p { color: var(--muted); line-height: 1.45; }
+.help:focus-visible, .result-actions a:focus-visible { outline: 3px solid #6fac7a; outline-offset: 3px; }
+@media (max-width: 450px) {
+  .header-inner { gap: 6px; }
+  .edition { font-size: .72rem; letter-spacing: .06em; gap: 6px; }
+  .edition .mark { padding: 6px; }
+  .quiz-nav .help { padding: 7px 9px; font-size: .77rem; }
+  .quiz-nav .help span { display: none; }
+  .board table { min-width: 370px; font-size: .82rem; }
+}

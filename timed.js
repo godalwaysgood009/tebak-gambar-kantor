@@ -137,6 +137,7 @@ function showResult(attempt) {
   const time = byId("result-timestamp");
   time.dateTime = new Date(attempt.submittedAt).toISOString();
   time.textContent = TimedQuiz.formatTimestamp(attempt.submittedAt);
+  byId("publish-result").href = QuizLeaderboard.resultUrl(attempt);
   const rows = attempt.answers.map((answer, index) => {
     const row = document.createElement("tr");
     const columns = [index + 1, TimedQuiz.labels[answer.status], secondsLabel(answer.durationMs), puzzles[index].answer];
@@ -242,6 +243,7 @@ byId("submit-result").addEventListener("click", () => {
   if (!result) return render();
   writeStorage({ active: result, results: [...data.results.filter(({ id }) => id !== result.id), result] });
   render(true);
+  window.open(QuizLeaderboard.resultUrl(result), "_blank", "noopener,noreferrer");
 });
 byId("play-again").addEventListener("click", () => {
   readStorage();

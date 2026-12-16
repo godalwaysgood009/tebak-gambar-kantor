@@ -8,7 +8,9 @@
   <title>Tebak Gambar · Edisi Kantor</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="timed.css">
+  <link rel="stylesheet" href="leaderboard.css">
   <script defer src="timed-core.js"></script>
+  <script defer src="leaderboard-core.js"></script>
   <script defer src="timed.js"></script>
 </head>
 <body>
@@ -18,7 +20,10 @@
         <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         EDISI KANTOR
       </div>
-      <button class="help" type="button" id="show-help"><span aria-hidden="true">?</span> Cara main</button>
+      <nav class="quiz-nav" aria-label="Menu">
+        <a class="help" href="leaderboard.html">Leaderboard</a>
+        <button class="help" type="button" id="show-help"><span aria-hidden="true">?</span> Cara main</button>
+      </nav>
     </div>
   </header>
 
@@ -40,8 +45,10 @@
         <p>Rangkai petunjuk gambar dan huruf. Jawaban benar bernilai 1 poin. Jawaban salah atau waktu habis bernilai 0.</p>
       </div>
       <form class="welcome-form" id="start-form" autocomplete="off">
-        <label for="participant">Nama peserta</label>
-        <input id="participant" type="text" name="peserta" required maxlength="40" autocomplete="nickname" placeholder="Nama untuk rekap">
+        <label for="participant">Nama tampilan</label>
+        <input id="participant" type="text" name="peserta" required maxlength="40" autocomplete="nickname"
+               placeholder="Nama untuk hasil" aria-describedby="name-note">
+        <p class="publish-note" id="name-note">Nama ini tampil di leaderboard publik jika kamu mengirim hasil.</p>
         <button class="primary" type="submit">Mulai kuis <span aria-hidden="true">→</span></button>
         <button class="secondary" id="download-previous" type="button" hidden>Unduh riwayat CSV</button>
       </form>
@@ -78,8 +85,8 @@
 
     <section id="finish-panel" class="finish-panel" aria-labelledby="finish-title" hidden>
       <h2 id="finish-title" tabindex="-1">Semua soal selesai</h2>
-      <p>Kirim hasil untuk mencatat durasi total dan waktu pengiriman.</p>
-      <button id="submit-result" class="primary" type="button">Kirim hasil <span aria-hidden="true">→</span></button>
+      <p>Kirim hasil untuk menyimpan durasi dan membuka formulir leaderboard. Masuk ke GitHub, lalu pilih <strong>Create</strong> pada formulir itu.</p>
+      <button id="submit-result" class="primary" type="button">Kirim hasil <span aria-hidden="true">↗</span></button>
     </section>
 
     <section id="result-panel" class="result-panel" aria-labelledby="result-title" hidden>
@@ -90,8 +97,11 @@
         <div><dt>Durasi total</dt><dd id="result-duration"></dd></div>
         <div><dt>Waktu pengiriman</dt><dd><time id="result-timestamp"></time></dd></div>
       </dl>
+      <p class="publish-note">Hasil tersimpan di browser. Selesaikan pengiriman di GitHub agar skormu muncul di leaderboard publik.</p>
       <div class="result-actions">
-        <button class="primary" type="button" id="download-result">Unduh hasil CSV <span aria-hidden="true">↓</span></button>
+        <a class="primary" id="publish-result" target="_blank" rel="noopener noreferrer">Formulir GitHub <span aria-hidden="true">↗</span></a>
+        <a class="secondary" href="leaderboard.html" id="open-leaderboard">Lihat leaderboard</a>
+        <button class="secondary" type="button" id="download-result">Unduh hasil CSV</button>
         <button class="secondary" type="button" id="play-again">Peserta berikutnya</button>
       </div>
       <details class="result-details">
@@ -105,7 +115,7 @@
       </details>
     </section>
 
-    <footer class="site-footer" id="save-note">Hasil tersimpan di browser ini. Unduh CSV untuk membagikan rekap.</footer>
+    <footer class="site-footer" id="save-note">Riwayat pribadi tersimpan di browser ini. Leaderboard menampilkan hasil yang dikirim lewat GitHub.</footer>
     <noscript><p>Aktifkan JavaScript di browser untuk memainkan kuis.</p></noscript>
   </main>
 
@@ -116,7 +126,8 @@
         <li>Baca gambar dari kiri ke kanan, mulai dari baris atas.</li>
         <li>Buang huruf yang dicoret atau ganti sesuai arah panah.</li>
         <li>Kirim satu jawaban dalam 2 menit. Saat waktu habis, kuis beralih ke soal berikutnya.</li>
-        <li>Setelah soal terakhir, pilih <strong>Kirim hasil</strong>. Durasi total dihitung sejak kuis dimulai hingga hasil dikirim.</li>
+        <li>Setelah soal terakhir, pilih <strong>Kirim hasil</strong>. Durasi total dihitung sejak kuis dimulai hingga tombol itu dipilih.</li>
+        <li>Masuk ke GitHub dan pilih <strong>Create</strong> untuk mencatat hasil di menu Leaderboard.</li>
       </ol>
       <button class="primary" value="close">Paham <span aria-hidden="true">✓</span></button>
     </form>

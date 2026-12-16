@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Leaderboard hasil Tebak Gambar Edisi Kantor.">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>Leaderboard · Tebak Gambar Edisi Kantor</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="leaderboard.css">
+  <script defer src="timed-core.js"></script>
+  <script defer src="leaderboard-core.js"></script>
+  <script defer src="leaderboard.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="edition">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        EDISI KANTOR
+      </div>
+      <nav class="quiz-nav" aria-label="Menu">
+        <a href="./" class="help">Kuis</a>
+        <a href="leaderboard.html" class="help" aria-current="page">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell board-main">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title"><span>Leaderboard</span></h1>
+        <p>Skor tertinggi di urutan atas. Jika seri, durasi total tercepat unggul.</p>
+      </div>
+    </section>
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-header">
+        <div>
+          <h2 id="board-title">Peringkat peserta</h2>
+          <p id="board-count">Memuat hasil…</p>
+        </div>
+        <button type="button" id="refresh-board" class="secondary">Muat ulang</button>
+      </div>
+      <p id="board-status" class="board-status" role="status"></p>
+      <div class="board-table" id="board-table" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Peringkat</th><th scope="col">Peserta</th><th scope="col">Skor</th>
+              <th scope="col">Durasi total</th><th scope="col">Waktu kirim</th>
+            </tr>
+          </thead>
+          <tbody id="board-rows"></tbody>
+        </table>
+      </div>
+      <div class="board-empty" id="board-empty" hidden>
+        <h3>Belum ada hasil</h3>
+        <p>Hasil muncul setelah peserta menyelesaikan pengiriman di GitHub.</p>
+      </div>
+    </section>
+    <footer class="site-footer">Hasil terbaik per akun GitHub. Waktu kirim mengikuti pencatatan GitHub dan ditampilkan dalam WIB.</footer>
+    <noscript><p>Aktifkan JavaScript untuk melihat leaderboard.</p></noscript>
+  </main>
+</body>
+</html>
