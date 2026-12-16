@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mainkan 12 soal Tebak Gambar Edisi Kantor, dari soal mudah hingga dua soal bonus.">
+  <meta name="description" content="Tebak Gambar Edisi Kantor. Mainkan 12 soal dengan waktu 2 menit per soal dan unduh rekap hasilnya.">
   <meta name="theme-color" content="#f7f8f2">
   <title>Tebak Gambar · Edisi Kantor</title>
   <link rel="stylesheet" href="styles.css">
-  <script defer src="game.js"></script>
+  <link rel="stylesheet" href="timed.css">
+  <script defer src="timed-core.js"></script>
+  <script defer src="timed.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -20,75 +22,91 @@
     </div>
   </header>
 
-  <main class="shell">
+  <main class="shell timed-main">
     <section class="intro" aria-labelledby="title">
       <div>
         <h1 id="title">Tebak <span>Gambar</span></h1>
-        <p>Rangkai petunjuk gambar dan huruf untuk menemukan jawabannya.</p>
+        <p>12 soal dengan waktu 2 menit per soal.</p>
       </div>
-      <div class="progress-card">
-        <div class="progress-text">
-          <label for="progress">Progres</label>
-          <span id="progress-count">0 / 12</span>
-        </div>
+      <div class="progress-card" id="progress-card" hidden>
+        <div class="progress-text"><label for="progress">Soal selesai</label><span id="progress-count">0 / 12</span></div>
         <progress id="progress" value="0" max="12"></progress>
       </div>
     </section>
 
-    <div class="workspace" id="workspace">
-      <section class="clue-card" aria-labelledby="question-title">
-        <div class="clue-header">
-          <h2 id="question-title" tabindex="-1">Soal 01 <span>/ 12</span></h2>
-          <span class="tag" id="level">Mudah</span>
-        </div>
-        <div class="clue-art">
-          <img id="clue" src="soal-01.webp" alt="Kotak dan amplop surat.">
-        </div>
-      </section>
+    <section class="welcome" id="start-panel" aria-labelledby="start-title">
+      <div class="welcome-copy">
+        <h2 id="start-title">Siap bermain?</h2>
+        <p>Rangkai petunjuk gambar dan huruf. Jawaban benar bernilai 1 poin. Jawaban salah atau waktu habis bernilai 0.</p>
+      </div>
+      <form class="welcome-form" id="start-form" autocomplete="off">
+        <label for="participant">Nama peserta</label>
+        <input id="participant" type="text" name="peserta" required maxlength="40" autocomplete="nickname" placeholder="Nama untuk rekap">
+        <button class="primary" type="submit">Mulai kuis <span aria-hidden="true">→</span></button>
+        <button class="secondary" id="download-previous" type="button" hidden>Unduh riwayat CSV</button>
+      </form>
+    </section>
 
-      <section class="answer-card" aria-labelledby="answer-title">
-        <h2 id="answer-title">Jawabanmu</h2>
-        <p id="letter-count">10 huruf · 2 kata</p>
-        <div class="letter-slots" id="letter-slots" aria-hidden="true"></div>
-        <form id="answer-form" autocomplete="off">
-          <label for="answer">Tulis jawaban</label>
-          <input id="answer" name="jawaban" type="text" autocapitalize="characters"
-                 spellcheck="false" maxlength="48" placeholder="Ketik di sini…">
-          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
-          <button class="primary" id="check-answer" type="submit">
-            <span id="check-label">Cek jawaban</span><span aria-hidden="true">→</span>
-          </button>
-          <button class="skip" type="button" id="skip">Lewati soal</button>
-        </form>
-      </section>
+    <div id="question-panel" hidden>
+      <p id="question-notice" class="question-notice" role="status"></p>
+      <div class="workspace">
+        <section class="clue-card" aria-labelledby="question-title">
+          <div class="clue-header">
+            <h2 id="question-title" tabindex="-1"></h2>
+            <span class="tag" id="question-level"></span>
+          </div>
+          <div class="clue-art"><img id="clue" alt=""></div>
+        </section>
+        <section class="answer-card" aria-labelledby="time-label">
+          <div class="time-row">
+            <span id="time-label">Sisa waktu</span>
+            <strong id="time-readout" aria-live="off">02:00</strong>
+          </div>
+          <progress class="time-bar" id="timer" max="120000" value="120000" aria-label="Sisa waktu soal"></progress>
+          <form id="answer-form" autocomplete="off">
+            <label for="answer">Jawabanmu</label>
+            <p id="answer-format"></p>
+            <div class="letter-slots" id="letter-slots" aria-hidden="true"></div>
+            <input id="answer" name="jawaban" type="text" maxlength="64" spellcheck="false"
+                   autocapitalize="characters" placeholder="Ketik jawaban…">
+            <p class="feedback" id="answer-feedback" role="status"></p>
+            <button class="primary" type="submit">Kirim jawaban <span aria-hidden="true">→</span></button>
+          </form>
+        </section>
+      </div>
     </div>
 
-    <section class="summary" id="summary" aria-labelledby="summary-title" hidden>
-      <div class="summary-main">
-        <h2 tabindex="-1" id="summary-title">Hasil permainan</h2>
-        <p class="score" id="score"></p>
-        <p class="score-caption">jawaban benar</p>
-        <div class="summary-actions">
-          <button class="primary" type="button" id="continue-game">Lanjut bermain <span aria-hidden="true">→</span></button>
-          <button class="secondary" type="button" id="restart">Mulai ulang</button>
-        </div>
+    <section id="finish-panel" class="finish-panel" aria-labelledby="finish-title" hidden>
+      <h2 id="finish-title" tabindex="-1">Semua soal selesai</h2>
+      <p>Kirim hasil untuk mencatat durasi total dan waktu pengiriman.</p>
+      <button id="submit-result" class="primary" type="button">Kirim hasil <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section id="result-panel" class="result-panel" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1">Hasil tercatat</h2>
+      <p id="result-name"></p>
+      <dl class="metrics">
+        <div><dt>Skor</dt><dd id="result-score"></dd></div>
+        <div><dt>Durasi total</dt><dd id="result-duration"></dd></div>
+        <div><dt>Waktu pengiriman</dt><dd><time id="result-timestamp"></time></dd></div>
+      </dl>
+      <div class="result-actions">
+        <button class="primary" type="button" id="download-result">Unduh hasil CSV <span aria-hidden="true">↓</span></button>
+        <button class="secondary" type="button" id="play-again">Peserta berikutnya</button>
       </div>
-      <details id="answer-key">
-        <summary>Kunci jawaban</summary>
-        <ol id="answer-list"></ol>
+      <details class="result-details">
+        <summary>Rincian dan kunci jawaban</summary>
+        <div class="result-table">
+          <table>
+            <thead><tr><th scope="col">Soal</th><th scope="col">Status</th><th scope="col">Durasi</th><th scope="col">Jawaban benar</th></tr></thead>
+            <tbody id="result-rows"></tbody>
+          </table>
+        </div>
       </details>
     </section>
 
-    <nav class="question-nav" aria-label="Daftar soal">
-      <span class="nav-title">Pilih soal</span>
-      <div class="numbers" id="questions"></div>
-      <button class="secondary show-results" type="button" id="show-results">Lihat hasil <span aria-hidden="true">↗</span></button>
-    </nav>
-
-    <footer class="site-footer">
-      <span id="save-note">Progres tersimpan di browser ini.</span>
-    </footer>
-    <noscript><p>Aktifkan JavaScript di browser untuk memainkan Tebak Gambar.</p></noscript>
+    <footer class="site-footer" id="save-note">Hasil tersimpan di browser ini. Unduh CSV untuk membagikan rekap.</footer>
+    <noscript><p>Aktifkan JavaScript di browser untuk memainkan kuis.</p></noscript>
   </main>
 
   <dialog id="help-dialog" aria-labelledby="help-title">
@@ -96,11 +114,13 @@
       <h2 id="help-title">Cara main</h2>
       <ol>
         <li>Baca gambar dari kiri ke kanan, mulai dari baris atas.</li>
-        <li>Buang huruf yang dicoret. Kalau ada panah, ganti huruf sesuai petunjuk.</li>
-        <li>Ketik hasilnya, lalu pilih <strong>Cek jawaban</strong>. Kamu bisa mencoba lagi atau melompati soal.</li>
+        <li>Buang huruf yang dicoret atau ganti sesuai arah panah.</li>
+        <li>Kirim satu jawaban dalam 2 menit. Saat waktu habis, kuis beralih ke soal berikutnya.</li>
+        <li>Setelah soal terakhir, pilih <strong>Kirim hasil</strong>. Durasi total dihitung sejak kuis dimulai hingga hasil dikirim.</li>
       </ol>
       <button class="primary" value="close">Paham <span aria-hidden="true">✓</span></button>
     </form>
   </dialog>
 </body>
 </html>
+
