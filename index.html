@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mainkan 12 soal Tebak Gambar Edisi Kantor, dari soal mudah hingga dua soal bonus.">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>Tebak Gambar · Edisi Kantor</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="edition">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        EDISI KANTOR
+      </div>
+      <button class="help" type="button" id="show-help"><span aria-hidden="true">?</span> Cara main</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Tebak <span>Gambar</span></h1>
+        <p>Rangkai petunjuk gambar dan huruf untuk menemukan jawabannya.</p>
+      </div>
+      <div class="progress-card">
+        <div class="progress-text">
+          <label for="progress">Progres</label>
+          <span id="progress-count">0 / 12</span>
+        </div>
+        <progress id="progress" value="0" max="12"></progress>
+      </div>
+    </section>
+
+    <div class="workspace" id="workspace">
+      <section class="clue-card" aria-labelledby="question-title">
+        <div class="clue-header">
+          <h2 id="question-title" tabindex="-1">Soal 01 <span>/ 12</span></h2>
+          <span class="tag" id="level">Mudah</span>
+        </div>
+        <div class="clue-art">
+          <img id="clue" src="soal-01.webp" alt="Kotak dan amplop surat.">
+        </div>
+      </section>
+
+      <section class="answer-card" aria-labelledby="answer-title">
+        <h2 id="answer-title">Jawabanmu</h2>
+        <p id="letter-count">10 huruf · 2 kata</p>
+        <div class="letter-slots" id="letter-slots" aria-hidden="true"></div>
+        <form id="answer-form" autocomplete="off">
+          <label for="answer">Tulis jawaban</label>
+          <input id="answer" name="jawaban" type="text" autocapitalize="characters"
+                 spellcheck="false" maxlength="48" placeholder="Ketik di sini…">
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+          <button class="primary" id="check-answer" type="submit">
+            <span id="check-label">Cek jawaban</span><span aria-hidden="true">→</span>
+          </button>
+          <button class="skip" type="button" id="skip">Lewati soal</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="summary" id="summary" aria-labelledby="summary-title" hidden>
+      <div class="summary-main">
+        <h2 tabindex="-1" id="summary-title">Hasil permainan</h2>
+        <p class="score" id="score"></p>
+        <p class="score-caption">jawaban benar</p>
+        <div class="summary-actions">
+          <button class="primary" type="button" id="continue-game">Lanjut bermain <span aria-hidden="true">→</span></button>
+          <button class="secondary" type="button" id="restart">Mulai ulang</button>
+        </div>
+      </div>
+      <details id="answer-key">
+        <summary>Kunci jawaban</summary>
+        <ol id="answer-list"></ol>
+      </details>
+    </section>
+
+    <nav class="question-nav" aria-label="Daftar soal">
+      <span class="nav-title">Pilih soal</span>
+      <div class="numbers" id="questions"></div>
+      <button class="secondary show-results" type="button" id="show-results">Lihat hasil <span aria-hidden="true">↗</span></button>
+    </nav>
+
+    <footer class="site-footer">
+      <span id="save-note">Progres tersimpan di browser ini.</span>
+    </footer>
+    <noscript><p>Aktifkan JavaScript di browser untuk memainkan Tebak Gambar.</p></noscript>
+  </main>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <form method="dialog">
+      <h2 id="help-title">Cara main</h2>
+      <ol>
+        <li>Baca gambar dari kiri ke kanan, mulai dari baris atas.</li>
+        <li>Buang huruf yang dicoret. Kalau ada panah, ganti huruf sesuai petunjuk.</li>
+        <li>Ketik hasilnya, lalu pilih <strong>Cek jawaban</strong>. Kamu bisa mencoba lagi atau melompati soal.</li>
+      </ol>
+      <button class="primary" value="close">Paham <span aria-hidden="true">✓</span></button>
+    </form>
+  </dialog>
+</body>
+</html>
